@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>USA U11 Girls White • Player Assessments</title>
+  <title>My Soccer Team • Player Assessments</title>
 
   <!-- Mobile Home Screen Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="U11 Grader" />
+  <meta name="apple-mobile-web-app-title" content="Soccer Grader" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0f172a" />
 
@@ -50,31 +50,32 @@
   <!-- ========================================================= -->
   <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b border-slate-800">
     <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <!-- Hamburger Menu Button (☰) -->
         <button
           type="button"
           onclick="openRosterDrawer()"
-          aria-label="Open 16-Player Roster Menu"
+          aria-label="Open Team Roster Menu"
           class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-extrabold text-xl flex items-center justify-center border border-slate-700 transition shrink-0 active:scale-95"
         >
           ☰
         </button>
 
-        <div class="min-w-0">
-          <div class="flex items-center gap-1">
-            <h1 id="headerTeamName" class="font-display font-bold text-base sm:text-lg tracking-wide uppercase leading-tight break-words text-white">
-              USA U11 GIRLS WHITE
+        <!-- Active Team Switcher Pill -->
+        <div class="min-w-0 flex-1">
+          <button
+            type="button"
+            onclick="openTeamSwitcherModal()"
+            title="Switch or Add Teams"
+            class="inline-flex items-center gap-1.5 max-w-full text-left group"
+          >
+            <h1 id="headerTeamName" class="font-display font-bold text-base sm:text-lg tracking-wide uppercase leading-tight truncate text-white group-hover:text-emerald-300 transition">
+              MY SOCCER TEAM
             </h1>
-            <button
-              type="button"
-              onclick="openTeamModal()"
-              title="Edit Team Name"
-              class="text-slate-400 hover:text-emerald-400 p-1 rounded-lg transition shrink-0"
-            >
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-            </button>
-          </div>
+            <span class="px-1.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-extrabold text-emerald-400 shrink-0 group-hover:bg-slate-700 transition">
+              ▾ Teams
+            </span>
+          </button>
           <p id="headerRosterMeta" class="text-[11px] text-slate-400 leading-none mt-0.5 truncate">
             16 Rostered • Tap ☰ for Roster
           </p>
@@ -85,7 +86,7 @@
         <button
           type="button"
           onclick="openCoachToolsModal()"
-          title="Team Tools: Backup, Import & Reset"
+          title="Team Tools: Excel Export, Multi-Team & Backups"
           class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition border border-slate-700"
         >
           <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -103,10 +104,10 @@
           class="flex items-center gap-2 min-w-0 text-left group flex-1"
         >
           <span id="activeBarJersey" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-display font-extrabold text-sm shrink-0">
-            #10
+            #1
           </span>
           <span id="activeBarName" class="player-name-wrap font-bold text-xs sm:text-sm text-white group-hover:text-emerald-300 transition">
-            Emmi Gibbs
+            Player #1
           </span>
           <span id="activeBarGkBadge" class="hidden px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/40 shrink-0">
             GK
@@ -115,7 +116,7 @@
 
         <div class="flex items-center gap-2 shrink-0">
           <span class="text-[11px] font-extrabold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-md">
-            Avg <span id="activeBarAvg">4.0</span>
+            Avg <span id="activeBarAvg">3.4</span>
           </span>
           <button
             type="button"
@@ -131,7 +132,7 @@
   </header>
 
   <!-- ========================================================= -->
-  <!-- SLIDE-OVER HAMBURGER ROSTER DRAWER (16 PLAYERS)           -->
+  <!-- SLIDE-OVER HAMBURGER ROSTER DRAWER                        -->
   <!-- ========================================================= -->
   <div
     id="rosterDrawerBackdrop"
@@ -148,34 +149,45 @@
       <div class="min-w-0">
         <p class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Team Roster</p>
         <h2 id="drawerTeamTitle" class="font-display font-bold text-xl uppercase tracking-wide text-white player-name-wrap">
-          USA U11 GIRLS WHITE
+          MY SOCCER TEAM
         </h2>
         <p id="drawerRosterCount" class="text-xs text-slate-400 mt-0.5">16 Rostered Players</p>
       </div>
-      <button
-        type="button"
-        onclick="closeRosterDrawer()"
-        aria-label="Close Roster Menu"
-        class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition shrink-0"
-      >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-
-    <!-- '+ Add Player' Button inside Roster Drawer -->
-    <div class="p-3 border-b border-slate-800 bg-slate-900">
-      <button
-        type="button"
-        onclick="openAddPlayerModalFromDrawer()"
-        class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-[0.99]"
-      >
-        <span>+ Add Player</span>
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onclick="exportTeamToExcelCsv()"
+          title="Export Roster & Ratings to Excel (.csv)"
+          class="px-2.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-xs flex items-center gap-1 transition"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          <span>Excel</span>
+        </button>
+        <button
+          type="button"
+          onclick="closeRosterDrawer()"
+          aria-label="Close Roster Menu"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
     </div>
 
     <!-- Scrollable List of All Rostered Players -->
     <div id="drawerRosterList" class="flex-1 overflow-y-auto p-3 space-y-2">
       <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- '+ Add Player' Button pinned at Bottom of Roster Drawer -->
+    <div class="p-3 border-t border-slate-800 bg-slate-950/90">
+      <button
+        type="button"
+        onclick="openAddPlayerModalFromDrawer()"
+        class="w-full py-3 px-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-[0.99]"
+      >
+        <span>+ Add Player</span>
+      </button>
     </div>
   </aside>
 
@@ -205,7 +217,7 @@
               id="inputJerseyNumber"
               type="text"
               maxlength="3"
-              placeholder="10"
+              placeholder="1"
               oninput="updatePlayerField('jersey', this.value)"
               class="w-full text-center font-display text-xl font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
             />
@@ -227,7 +239,7 @@
           <div class="text-right shrink-0">
             <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Coach Avg</span>
             <div class="inline-flex items-baseline gap-1 bg-slate-900 text-white px-3 py-2 rounded-xl shadow-sm">
-              <span id="editOverallScore" class="font-display font-extrabold text-2xl text-emerald-400 leading-none">4.0</span>
+              <span id="editOverallScore" class="font-display font-extrabold text-2xl text-emerald-400 leading-none">3.4</span>
               <span class="text-[11px] text-slate-400 font-semibold">/5</span>
             </div>
           </div>
@@ -372,12 +384,12 @@
         <div>
           <label for="inputPlayerGoal" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
             <span class="w-5 h-5 rounded-md bg-sky-100 text-sky-700 flex items-center justify-center text-[11px] font-extrabold">1</span>
-            <span>Player's Goal for Herself</span>
+            <span>Player's Goal for Herself / Himself</span>
           </label>
           <textarea
             id="inputPlayerGoal"
             rows="2"
-            placeholder="e.g., Improve footwork"
+            placeholder="e.g., Improve first touch under pressure"
             oninput="updatePlayerField('playerGoal', this.value)"
             class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
           ></textarea>
@@ -386,12 +398,12 @@
         <div>
           <label for="inputCoachGoal" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
             <span class="w-5 h-5 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] font-extrabold">2</span>
-            <span>Coach's Goal for Her</span>
+            <span>Coach's Top Focus</span>
           </label>
           <textarea
             id="inputCoachGoal"
             rows="2"
-            placeholder="e.g., Confidence"
+            placeholder="e.g., Scan before receiving"
             oninput="updatePlayerField('coachGoal', this.value)"
             class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
           ></textarea>
@@ -400,12 +412,12 @@
         <div>
           <label for="inputPracticeFocus" class="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1.5">
             <span class="w-5 h-5 rounded-md bg-amber-100 text-amber-700 flex items-center justify-center text-[11px] font-extrabold">3</span>
-            <span>Practice Focus</span>
+            <span>Season Progress / Practice Note</span>
           </label>
           <textarea
             id="inputPracticeFocus"
             rows="2"
-            placeholder="e.g., Finishing"
+            placeholder="e.g., 1v1 attacking confidence & finishing"
             oninput="updatePlayerField('practiceFocus', this.value)"
             class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
           ></textarea>
@@ -419,7 +431,7 @@
           <textarea
             id="inputNextGameWatch"
             rows="3"
-            placeholder="e.g., Being first to 50-50 balls; making cuts from the right wing..."
+            placeholder="e.g., Winning first-time 50-50 balls and supporting wide attacks..."
             oninput="updatePlayerField('nextGameWatch', this.value)"
             class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
           ></textarea>
@@ -506,7 +518,7 @@
         <!-- Card Header: Team Name + Date -->
         <div class="relative flex items-start justify-between gap-2 pb-3 border-b border-white/10">
           <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-display font-bold text-xs tracking-widest uppercase leading-snug break-words">
-            ★ <span id="cardTeamBadge">USA U11 GIRLS WHITE</span>
+            ★ <span id="cardTeamBadge">MY SOCCER TEAM</span>
           </span>
           <span id="cardDateText" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider shrink-0 pt-0.5">
             DEC 4, 2026
@@ -519,7 +531,7 @@
             <!-- Athletic Jersey Number Crest -->
             <div class="w-14 h-16 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-emerald-400/70 shadow-lg flex flex-col items-center justify-center shrink-0">
               <span class="text-[9px] font-extrabold uppercase tracking-widest text-emerald-400 leading-none">NO.</span>
-              <span id="cardJerseyBadge" class="font-display font-extrabold text-3xl text-white leading-none mt-0.5">10</span>
+              <span id="cardJerseyBadge" class="font-display font-extrabold text-3xl text-white leading-none mt-0.5">1</span>
             </div>
 
             <div class="min-w-0">
@@ -532,42 +544,40 @@
                 </span>
               </div>
               <h2 id="cardPlayerName" class="player-name-wrap font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white uppercase">
-                Emmi Gibbs
+                Player #1
               </h2>
               <p id="cardSnapshotTag" class="text-[11px] text-slate-300 mt-1 font-medium break-words">
-                Checkpoint: Fall Kickoff
+                Season Status &amp; Goals
               </p>
             </div>
           </div>
 
           <!-- Coach View: Overall Numeric Rating Shield -->
           <div id="cardOverallShield" class="hidden shrink-0 bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-slate-950 rounded-2xl px-3.5 py-2 text-center shadow-lg shadow-amber-500/20 border border-amber-200">
-            <div id="cardOverallRating" class="font-display font-extrabold text-3xl leading-none">4.0</div>
+            <div id="cardOverallRating" class="font-display font-extrabold text-3xl leading-none">3.4</div>
             <div class="text-[9px] font-extrabold uppercase tracking-wider mt-0.5 text-slate-900">AVG / 5.0</div>
           </div>
 
           <!-- Parent View: Primary Role Crest Pill (No Numeric Score) -->
           <div id="cardPrimaryRoleShield" class="shrink-0 bg-emerald-500/15 text-emerald-200 rounded-2xl px-3.5 py-2 text-center border border-emerald-400/40">
-            <div id="cardHeaderRoleCode" class="font-display font-extrabold text-2xl sm:text-3xl leading-none text-white">LW</div>
-            <div id="cardHeaderRoleSub" class="text-[9px] font-extrabold uppercase tracking-wider mt-0.5 text-emerald-300">PRIMARY ROLE</div>
+            <div id="cardHeaderRoleCode" class="font-display font-extrabold text-2xl sm:text-3xl leading-none text-white">GK</div>
+            <div id="cardHeaderRoleSub" class="text-[9px] font-extrabold uppercase tracking-wider mt-0.5 text-emerald-300">GOALKEEPER</div>
           </div>
         </div>
 
         <!-- Coach's Status & Progression Note (Overall Coach Summary) -->
-        <div id="cardSummaryBox" class="relative bg-white/[0.08] backdrop-blur-sm rounded-2xl p-3.5 border border-emerald-400/25 mb-3.5">
+        <div id="cardSummaryBox" class="hidden relative bg-white/[0.08] backdrop-blur-sm rounded-2xl p-3.5 border border-emerald-400/25 mb-3.5">
           <div id="cardSummaryTitle" class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 mb-1">
             Coach's Status &amp; Progression Note
           </div>
-          <p id="cardOverallSummary" class="text-xs sm:text-[13px] text-slate-100 leading-relaxed font-medium break-words">
-            High technical and passing ceiling with strong game sense; building confidence to take decisive shots in the final third.
-          </p>
+          <p id="cardOverallSummary" class="text-xs sm:text-[13px] text-slate-100 leading-relaxed font-medium break-words"></p>
         </div>
 
         <!-- Key Positions Strip -->
         <div class="relative bg-white/5 rounded-2xl p-3 border border-white/10 mb-3.5">
           <div class="flex items-center justify-between gap-2 mb-2">
             <span id="cardPositionsHeading" class="text-[10px] font-extrabold uppercase tracking-widest text-slate-300">Key Positions</span>
-            <span class="text-[10px] font-semibold text-emerald-400 shrink-0">Primary: <strong id="cardPrimaryPos">LW</strong></span>
+            <span class="text-[10px] font-semibold text-emerald-400 shrink-0">Primary: <strong id="cardPrimaryPos">GK</strong></span>
           </div>
           <div id="cardPositionsRow" class="grid grid-cols-5 gap-1.5">
             <!-- Position pills injected via JS -->
@@ -612,29 +622,29 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="bg-sky-500/10 border border-sky-400/25 rounded-2xl p-3">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300 mb-1">
-                Player's Goal for Herself
+                Player's Goal
               </div>
               <p id="cardPlayerGoal" class="text-xs sm:text-[13px] font-medium text-white leading-snug break-words">
-                Improve footwork
+                —
               </p>
             </div>
 
             <div class="bg-emerald-500/10 border border-emerald-400/25 rounded-2xl p-3">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1">
-                Coach's Goal for Her
+                Coach's Top Focus
               </div>
               <p id="cardCoachGoal" class="text-xs sm:text-[13px] font-medium text-white leading-snug break-words">
-                Confidence
+                —
               </p>
             </div>
           </div>
 
           <div class="bg-amber-500/10 border border-amber-400/25 rounded-2xl p-3">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1">
-              Practice Focus
+              Season Progress / Practice Note
             </div>
             <p id="cardPracticeFocus" class="text-xs sm:text-[13px] font-medium text-white leading-snug break-words">
-              Finishing
+              —
             </p>
           </div>
 
@@ -643,14 +653,14 @@
               Next-Game Watchlist
             </div>
             <p id="cardNextGameWatch" class="text-xs sm:text-[13px] font-medium text-white leading-snug break-words">
-              Being first to 50-50 balls; making cuts from the right wing and taking shots rather than passing to someone else right away.
+              —
             </p>
           </div>
         </div>
 
         <!-- Card Footer -->
         <div class="relative mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] text-slate-400">
-          <span id="cardFooterTeam" class="truncate">USA U11 Girls White • Development Card</span>
+          <span id="cardFooterTeam" class="truncate">My Soccer Team • Development Card</span>
           <span id="cardFooterScaleTag" class="font-semibold text-emerald-400 shrink-0">Player Development</span>
         </div>
       </div>
@@ -685,6 +695,93 @@
 
   <!-- Hidden High-Resolution Export Canvas -->
   <canvas id="exportCanvas" class="hidden"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: MULTI-TEAM SWITCHER & ADD NEW TEAM                 -->
+  <!-- ========================================================= -->
+  <div id="teamSwitcherModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-lg">Your Teams</h3>
+          <p class="text-xs text-slate-500">Switch teams or add another squad</p>
+        </div>
+        <button type="button" onclick="closeModal('teamSwitcherModal')" class="p-1.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
+      </div>
+
+      <div id="teamSwitcherList" class="flex-1 overflow-y-auto space-y-2 pr-0.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 flex gap-2">
+        <button
+          type="button"
+          onclick="closeModal('teamSwitcherModal'); openCreateTeamModal();"
+          class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition"
+        >
+          + New Team
+        </button>
+        <button
+          type="button"
+          onclick="closeModal('teamSwitcherModal'); openTeamModal();"
+          class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition"
+        >
+          Rename Active
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: CREATE NEW TEAM                                    -->
+  <!-- ========================================================= -->
+  <div id="createTeamModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-slate-900 text-lg">Add New Team</h3>
+        <button type="button" onclick="closeModal('createTeamModal')" class="p-1.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
+      </div>
+
+      <div>
+        <label for="newTeamNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Team Name</label>
+        <input
+          id="newTeamNameInput"
+          type="text"
+          placeholder="e.g., U12 Boys Blue"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Starter Roster Template</label>
+        <div class="grid grid-cols-1 gap-2 text-xs">
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+            <input type="radio" name="newTeamTemplate" value="16" checked class="w-4 h-4 accent-emerald-600" />
+            <div>
+              <p class="font-bold text-slate-900">16 Generic Players (Player #1 – #16)</p>
+              <p class="text-[11px] text-slate-500">Pre-numbered roster ready to customize</p>
+            </div>
+          </label>
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+            <input type="radio" name="newTeamTemplate" value="1" class="w-4 h-4 accent-emerald-600" />
+            <div>
+              <p class="font-bold text-slate-900">1 Blank Starter Player</p>
+              <p class="text-[11px] text-slate-500">Build your roster one player at a time</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="confirmCreateTeam()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+          Create Team
+        </button>
+        <button type="button" onclick="closeModal('createTeamModal')" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================================= -->
   <!-- MODAL: GENERATED PNG PREVIEW / MOBILE LONG-PRESS FALLBACK -->
@@ -747,7 +844,7 @@
           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
         />
         <div class="flex flex-wrap gap-1.5 mt-2">
-          <button type="button" onclick="setSnapshotQuickLabel('Fall Kickoff')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">Fall Kickoff</button>
+          <button type="button" onclick="setSnapshotQuickLabel('Season Kickoff')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">Season Kickoff</button>
           <button type="button" onclick="setSnapshotQuickLabel('Mid-Season')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">Mid-Season</button>
           <button type="button" onclick="setSnapshotQuickLabel('End of Season')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">End of Season</button>
         </div>
@@ -779,7 +876,7 @@
             id="newPlayerJerseyInput"
             type="text"
             maxlength="3"
-            placeholder="7"
+            placeholder="17"
             class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-display text-lg font-extrabold text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -788,7 +885,7 @@
           <input
             id="newPlayerNameInput"
             type="text"
-            placeholder="e.g., Maya Lopez"
+            placeholder="e.g., Player #17"
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -805,7 +902,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL: DELETE CONFIRMATION                                -->
+  <!-- MODAL: DELETE PLAYER CONFIRMATION                         -->
   <!-- ========================================================= -->
   <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
@@ -825,11 +922,11 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL: EDIT TEAM NAME                                     -->
+  <!-- MODAL: EDIT ACTIVE TEAM NAME                              -->
   <!-- ========================================================= -->
   <div id="teamModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
-      <h3 class="font-extrabold text-slate-900 text-lg">Edit Team Name</h3>
+      <h3 class="font-extrabold text-slate-900 text-lg">Rename Active Team</h3>
       <input
         id="teamNameInput"
         type="text"
@@ -847,60 +944,90 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL: TEAM TOOLS (EDIT NAME, BACKUP, IMPORT & RESET)     -->
+  <!-- MODAL: TEAM TOOLS (EXCEL EXPORT, MULTI-TEAM & BACKUPS)    -->
   <!-- ========================================================= -->
   <div id="coachToolsModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-slate-900 text-lg">Team Tools &amp; Backups</h3>
+        <h3 class="font-extrabold text-slate-900 text-lg">Team Tools &amp; Exports</h3>
         <button type="button" onclick="closeModal('coachToolsModal')" class="p-1.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">✕</button>
       </div>
 
-      <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-sky-950 space-y-1">
-        <p class="font-extrabold text-sky-900">Private Device Storage &amp; Coach Sharing</p>
-        <p>Your roster is saved locally on <strong>your device only</strong>. If you share your link with another coach, their browser stores their own separate team data.</p>
+      <!-- Prominent Excel Export Button -->
+      <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Spreadsheet Export</p>
+          <p class="text-[11px] text-emerald-800 mt-0.5">Download the active team's full roster, positions, 1–5 skill ratings, GK scores, and notes into Microsoft Excel.</p>
+        </div>
+        <button
+          type="button"
+          onclick="exportTeamToExcelCsv()"
+          class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.99]"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          <span>Export Roster &amp; Ratings to Excel</span>
+        </button>
       </div>
 
-      <div class="space-y-2">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Team Settings</p>
+      <!-- Multi-Team Management -->
+      <div class="pt-2 border-t border-slate-100 space-y-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Multi-Team Management</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="closeModal('coachToolsModal'); openCreateTeamModal();"
+            class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition"
+          >
+            <span>+ New Team</span>
+          </button>
+          <button
+            type="button"
+            onclick="closeModal('coachToolsModal'); openTeamSwitcherModal();"
+            class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+          >
+            <span>Switch / Manage Teams</span>
+          </button>
+        </div>
         <button
           type="button"
           onclick="closeModal('coachToolsModal'); openTeamModal();"
-          class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition"
+          class="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition"
         >
-          <span>Edit Team Name</span>
+          <span>Rename Active Team</span>
         </button>
       </div>
 
+      <!-- Full Multi-Team JSON Backup / Restore -->
       <div class="pt-3 border-t border-slate-100 space-y-2">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Roster Backup</p>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Full App Backup (All Teams)</p>
         <button
           type="button"
           onclick="exportRosterBackup()"
-          class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition"
+          class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition"
         >
           <span>Export JSON Backup</span>
         </button>
-        <label class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition">
+        <label class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition">
           <span>Import JSON Backup</span>
           <input type="file" accept=".json" onchange="importRosterBackup(event)" class="hidden" />
         </label>
       </div>
 
+      <!-- Privacy Note & Reset Sample Data -->
       <div class="pt-3 border-t border-slate-100 space-y-2">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Multi-Coach / Sample Data</p>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+          All teams and player evaluations are saved privately on <strong>your device's browser storage</strong>.
+        </div>
+
         <div id="resetConfirmBox" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 space-y-2.5">
           <p class="text-xs font-semibold text-rose-900">
-            Choose whether to start a blank 1-player roster for a new coach or restore the 16-player sample roster:
+            Reset all data back to the default anonymized 16-player starter roster?
           </p>
-          <div class="flex flex-col gap-2">
-            <button type="button" onclick="executeStartBlankRoster()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs">
-              Start Fresh Blank Roster (New Coach)
+          <div class="flex gap-2">
+            <button type="button" onclick="executeResetSampleData()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs">
+              Reset Sample Data
             </button>
-            <button type="button" onclick="executeResetSampleData()" class="w-full py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs">
-              Restore 16-Player Sample Roster
-            </button>
-            <button type="button" onclick="toggleResetConfirm(false)" class="w-full py-2 rounded-xl bg-white border border-rose-200 text-rose-800 font-bold text-xs">
+            <button type="button" onclick="toggleResetConfirm(false)" class="px-3 py-2 rounded-xl bg-white border border-rose-200 text-rose-800 font-bold text-xs">
               Cancel
             </button>
           </div>
@@ -909,9 +1036,9 @@
           type="button"
           id="btnShowReset"
           onclick="toggleResetConfirm(true)"
-          class="w-full py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm flex items-center justify-center gap-2 transition"
+          class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition"
         >
-          <span>New Coach / Reset Sample Data</span>
+          <span>Reset Sample Data</span>
         </button>
       </div>
     </div>
@@ -919,70 +1046,63 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, SKILL DEFINITIONS & 16-PLAYER DEFAULT ROSTER
+    // 1. CONSTANTS, SKILL DEFINITIONS & ANONYMIZED MULTI-TEAM STARTER DATA
     // =========================================================================
-    const STORAGE_KEY_V6 = 'usa_u11_grader_v6';
-    const LEGACY_KEYS = [
-      'usa_u11_grader_v5',
-      'usa_u11_grader_v4',
-      'usa_u11_grader_v3',
-      'usa_u11_girls_white_grader_v2',
-      'usa_u11_girls_white_grader_v1'
-    ];
+    const STORAGE_KEY = 'soccer_grader_multi_v1';
 
     const CORE_SKILLS = [
       {
-        key: 'technicalBallMastery',
-        label: 'Technical & Ball Mastery',
-        desc: 'First touch, close dribbling control, turns, and comfort with both feet.'
+        key: 'firstTouchControl',
+        label: 'First Touch & Ball Control',
+        desc: 'Cushioning passes cleanly, close ball mastery, and comfort using both feet.'
       },
       {
-        key: 'passingReceiving',
-        label: 'Passing & Receiving',
-        desc: 'Weight and accuracy of passes, body shape when receiving, and scanning.'
+        key: 'dribbling1v1',
+        label: 'Dribbling & 1v1',
+        desc: 'Shielding under pressure, change of pace/direction, and 1v1 attacking confidence.'
       },
       {
-        key: 'finishingAttacking',
-        label: 'Finishing & Attacking',
-        desc: 'Striking technique, composure in front of goal, and 1v1 attacking confidence.'
+        key: 'passingVision',
+        label: 'Passing & Vision',
+        desc: 'Weight and accuracy of passes, scanning before receiving, and finding teammates.'
       },
       {
-        key: 'tacticalPositioning',
-        label: 'Tactical Awareness & Positioning',
-        desc: 'Spacing, finding open pockets, transition recovery, and field awareness.'
+        key: 'finishingShooting',
+        label: 'Finishing & Shooting',
+        desc: 'Clean ball striking, composure in front of goal, and attacking rebounds.'
       },
       {
-        key: 'physicalityWorkRate',
-        label: 'Physicality & Work Rate',
-        desc: 'Speed, agility, balance, stamina, and competitive effort across halves.'
+        key: 'defendingPositioning',
+        label: 'Defending & Positioning',
+        desc: '1v1 defensive stance, recovery runs, team spacing, and field awareness.'
       },
       {
-        key: 'teamworkMentality',
-        label: 'Teamwork & Mentality',
-        desc: 'Coachability, positive body language, communication, and supporting teammates.'
+        key: 'athleticismWorkRate',
+        label: 'Athleticism & Work Rate',
+        desc: 'Speed, agility, balance, stamina, coachability, and effort across halves.'
       }
     ];
 
     const GK_SKILLS = [
       {
-        key: 'gkHandling',
-        label: 'Handling & Catching',
-        desc: 'Clean W/contour catches, low scoops, and securing balls in traffic.'
+        key: 'gkShotStoppingHandling',
+        label: 'GK: Shot Stopping & Handling',
+        desc: 'Clean W/contour catches, low scoops, reaction saves, and securing balls in traffic.'
       },
       {
-        key: 'gkShotStopping',
-        label: 'Shot Stopping & Footwork',
-        desc: 'Set position, quick lateral shuffle, angles, and low/mid diving form.'
+        key: 'gkFootworkPositioning',
+        label: 'GK: Footwork & Positioning',
+        desc: 'Set stance, quick lateral shuffle, narrowing angles, and goal-line recovery.'
       },
       {
         key: 'gkDistribution',
-        label: 'Distribution',
-        desc: 'Accurate throws, rolls, goal kicks, and punts to start counterattacks.'
+        label: 'GK: Distribution',
+        desc: 'Accurate rolls, throws, goal kicks, and punts to launch team buildup.'
       },
       {
-        key: 'gkBoxCommand',
-        label: 'Box Command & Communication',
-        desc: 'Organizing defenders, claiming through-balls, and vocal leadership.'
+        key: 'gkCrossesCommand',
+        label: 'GK: Crosses & Command',
+        desc: 'Claiming high/through balls, organizing defenders, and vocal box leadership.'
       }
     ];
 
@@ -990,14 +1110,14 @@
       'N/A', 'GK', 'CB', 'LB', 'RB', 'CDM', 'CM', 'CAM', 'LW', 'RW', 'ST'
     ];
 
-    // Safe in-memory fallback if localStorage is restricted
+    // Safe in-memory fallback if browser localStorage is restricted
     let memoryStorageFallback = null;
 
     function safeReadStorage(key) {
       try {
         return window.localStorage.getItem(key);
       } catch (e) {
-        return key === STORAGE_KEY_V6 ? memoryStorageFallback : null;
+        return key === STORAGE_KEY ? memoryStorageFallback : null;
       }
     }
 
@@ -1006,443 +1126,106 @@
       try {
         window.localStorage.setItem(key, valueStr);
       } catch (e) {
-        // Ignored; memoryStorageFallback keeps session state intact
+        // Session remains active via memoryStorageFallback
       }
     }
 
-    function createSeedState() {
+    function buildGenericRoster(count, prefixId) {
       const todayIso = new Date().toISOString().split('T')[0];
-
-      const rosterSeed = [
-        {
-          id: 'player-1-emmi-gibbs',
-          name: 'Emmi Gibbs',
-          jersey: '10',
-          date: todayIso,
-          gkMode: false,
-          positions: ['LW', 'RW', 'CAM', 'ST', 'CDM'],
-          skills: {
-            technicalBallMastery: 5,
-            passingReceiving: 5,
-            finishingAttacking: 4,
-            tacticalPositioning: 4,
-            physicalityWorkRate: 2,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'High technical and passing ceiling with strong game sense; building confidence to take decisive shots in the final third.',
-          playerGoal: 'Improve footwork',
-          coachGoal: 'Confidence',
-          practiceFocus: 'Finishing',
-          nextGameWatch: 'Being first to 50-50 balls; making cuts from the right wing and taking shots rather than passing to someone else right away.',
-          baselineSnapshotId: 'snap-emmi-kickoff',
-          snapshots: [
-            {
-              id: 'snap-emmi-kickoff',
-              label: 'Fall Kickoff',
-              date: todayIso,
-              gkMode: false,
-              overallAvg: '4.0',
-              skills: {
-                technicalBallMastery: 5,
-                passingReceiving: 5,
-                finishingAttacking: 4,
-                tacticalPositioning: 4,
-                physicalityWorkRate: 2,
-                teamworkMentality: 4
-              },
-              gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-              overallSummary: 'High technical and passing ceiling with strong game sense; building confidence to take decisive shots in the final third.'
-            }
-          ]
-        },
-        {
-          id: 'player-2-evelyn-moody',
-          name: 'Evelyn Moody',
-          jersey: '11',
-          date: todayIso,
-          gkMode: true,
-          positions: ['GK', 'CB', 'LB', 'RB', 'CDM'],
-          skills: {
-            technicalBallMastery: 2,
-            passingReceiving: 3,
-            finishingAttacking: 2,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 3,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 4, gkShotStopping: 4, gkDistribution: 4, gkBoxCommand: 3 },
-          overallSummary: 'Dependable shot-stopper and clean distributor with a team-first attitude in goal and across the back line.',
-          playerGoal: 'Two clean sheets',
-          coachGoal: 'Vocal command of the 6-yard box',
-          practiceFocus: 'High balls & distribution accuracy',
-          nextGameWatch: 'Calling out line instructions early and stepping off the line cleanly to claim through balls.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-3-claire-bennett',
-          name: 'Claire Bennett',
-          jersey: '7',
-          date: todayIso,
-          gkMode: false,
-          positions: ['RW', 'ST', 'LW', 'CAM', 'N/A'],
-          skills: {
-            technicalBallMastery: 4,
-            passingReceiving: 3,
-            finishingAttacking: 4,
-            tacticalPositioning: 2,
-            physicalityWorkRate: 4,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Quick winger who stretches the defense vertically and brings high energy on every press.',
-          playerGoal: 'Use left foot more on crosses',
-          coachGoal: 'Check shoulder before receiving wide',
-          practiceFocus: '1v1 wing take-ons & near-post runs',
-          nextGameWatch: 'Timing diagonal runs behind the fullback as the ball travels across midfield.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-4-hannah-carter',
-          name: 'Hannah Carter',
-          jersey: '8',
-          date: todayIso,
-          gkMode: false,
-          positions: ['CM', 'CDM', 'CAM', 'RW', 'LW'],
-          skills: {
-            technicalBallMastery: 4,
-            passingReceiving: 4,
-            finishingAttacking: 2,
-            tacticalPositioning: 4,
-            physicalityWorkRate: 4,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Steady central connector who links defense to attack and keeps possession calm under pressure.',
-          playerGoal: 'Play forward passes sooner',
-          coachGoal: 'Arrive late into the box on attacks',
-          practiceFocus: 'Switch of play & two-touch combinations',
-          nextGameWatch: 'Scanning the weak side before the ball arrives so she can switch play cleanly.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-5-addison-brooks',
-          name: 'Addison Brooks',
-          jersey: '4',
-          date: todayIso,
-          gkMode: false,
-          positions: ['CB', 'CDM', 'LB', 'RB', 'N/A'],
-          skills: {
-            technicalBallMastery: 3,
-            passingReceiving: 3,
-            finishingAttacking: 2,
-            tacticalPositioning: 4,
-            physicalityWorkRate: 4,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Composed defender who reads danger early, stays compact behind the ball, and tackles cleanly.',
-          playerGoal: 'Win defensive headers decisively',
-          coachGoal: 'Step into space when team has the ball',
-          practiceFocus: 'Defensive cover angles & buildup passes',
-          nextGameWatch: 'Maintaining proper depth relative to the center-back partner during transitions.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-6-chloe-hayes',
-          name: 'Chloe Hayes',
-          jersey: '14',
-          date: todayIso,
-          gkMode: false,
-          positions: ['ST', 'LW', 'RW', 'CAM', 'N/A'],
-          skills: {
-            technicalBallMastery: 3,
-            passingReceiving: 2,
-            finishingAttacking: 4,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 4,
-            teamworkMentality: 3
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Active forward who battles center-backs and looks for early strikes around the penalty spot.',
-          playerGoal: 'Keep shots low to corners',
-          coachGoal: 'Hold up play and link with midfielders',
-          practiceFocus: 'Finishing on the turn & back-to-goal hold-up',
-          nextGameWatch: 'Making clever near-post and far-post darts when wide players carry the ball.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-7-zoey-patel',
-          name: 'Zoey Patel',
-          jersey: '12',
-          date: todayIso,
-          gkMode: false,
-          positions: ['LW', 'CAM', 'CM', 'RW', 'N/A'],
-          skills: {
-            technicalBallMastery: 4,
-            passingReceiving: 4,
-            finishingAttacking: 3,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 2,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Creative left-side attacker with soft close control and sharp combinations in tight pockets.',
-          playerGoal: 'Take on defenders with speed',
-          coachGoal: 'Stay wide to create passing lanes',
-          practiceFocus: 'Inside cuts, wall passes & weak-foot strikes',
-          nextGameWatch: 'Combining cleanly with the overlapping fullback on the left flank.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-8-riley-morgan',
-          name: 'Riley Morgan',
-          jersey: '5',
-          date: todayIso,
-          gkMode: false,
-          positions: ['LB', 'RB', 'CB', 'LW', 'N/A'],
-          skills: {
-            technicalBallMastery: 3,
-            passingReceiving: 3,
-            finishingAttacking: 2,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 4,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Hard-working fullback who recovers quickly and competes honestly in 1v1 wide duels.',
-          playerGoal: 'Play clean passes out of pressure',
-          coachGoal: 'Push up into support when attacking',
-          practiceFocus: '1v1 jockeying & driven outside-foot passes',
-          nextGameWatch: 'Force wide attackers down the line and stay balanced with the back line.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-9-sienna-ward',
-          name: 'Sienna Ward',
-          jersey: '16',
-          date: todayIso,
-          gkMode: false,
-          positions: ['CAM', 'CM', 'RW', 'LW', 'ST'],
-          skills: {
-            technicalBallMastery: 4,
-            passingReceiving: 4,
-            finishingAttacking: 3,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 2,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Smart attacking midfielder who finds pockets between lines and spots through-ball runners.',
-          playerGoal: 'Shoot from top of the box',
-          coachGoal: 'Stay engaged in defensive transition',
-          practiceFocus: 'Receiving between lines & final-third passes',
-          nextGameWatch: 'Finding open space just outside the penalty area when teammates drive forward.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-10-avery-reid',
-          name: 'Avery Reid',
-          jersey: '3',
-          date: todayIso,
-          gkMode: false,
-          positions: ['RB', 'LB', 'CB', 'RW', 'N/A'],
-          skills: {
-            technicalBallMastery: 3,
-            passingReceiving: 3,
-            finishingAttacking: 2,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 4,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Competitive defender with good recovery pace and strong willingness to learn tactical cues.',
-          playerGoal: 'Clear balls cleanly under pressure',
-          coachGoal: 'Communicate earlier with back line',
-          practiceFocus: 'Body shape on defense & first-time passes',
-          nextGameWatch: 'Stepping in front of attackers early to intercept square passes.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-11-leah-brooks',
-          name: 'Leah Brooks',
-          jersey: '18',
-          date: todayIso,
-          gkMode: false,
-          positions: ['CM', 'CDM', 'RW', 'LW', 'N/A'],
-          skills: {
-            technicalBallMastery: 3,
-            passingReceiving: 4,
-            finishingAttacking: 2,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 3,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Tidy midfielder who recycles possession efficiently and supports both halves of the field.',
-          playerGoal: 'Turn quicker on first touch',
-          coachGoal: 'Demand the ball in central spaces',
-          practiceFocus: 'Short passing triangles & body orientation',
-          nextGameWatch: 'Offering a safe outlet angle for defenders when pressured high.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-12-piper-ellis',
-          name: 'Piper Ellis',
-          jersey: '20',
-          date: todayIso,
-          gkMode: false,
-          positions: ['RW', 'ST', 'LW', 'CAM', 'N/A'],
-          skills: {
-            technicalBallMastery: 3,
-            passingReceiving: 2,
-            finishingAttacking: 4,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 4,
-            teamworkMentality: 3
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Explosive sprinter in open space who attacks rebounds and threatens behind high lines.',
-          playerGoal: 'Stay onside on through balls',
-          coachGoal: 'Keep composure in front of goal',
-          practiceFocus: 'Timing runs & composure on 1v1 finishes',
-          nextGameWatch: 'Watching the last defender line before accelerating into space.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-13-mckenzie-finn',
-          name: 'McKenzie Finn',
-          jersey: '2',
-          date: todayIso,
-          gkMode: false,
-          positions: ['CB', 'LB', 'RB', 'CDM', 'N/A'],
-          skills: {
-            technicalBallMastery: 2,
-            passingReceiving: 3,
-            finishingAttacking: 2,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 4,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Physical center defender who protects the middle third and steps in with firm challenges.',
-          playerGoal: 'Play calm passes out of the back',
-          coachGoal: 'Keep high focus for full matches',
-          practiceFocus: 'Clearances with purpose & 1v1 defending',
-          nextGameWatch: 'Winning second balls right outside the penalty box after set pieces.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-14-aubrey-grant',
-          name: 'Aubrey Grant',
-          jersey: '15',
-          date: todayIso,
-          gkMode: false,
-          positions: ['LW', 'CM', 'CAM', 'RW', 'N/A'],
-          skills: {
-            technicalBallMastery: 4,
-            passingReceiving: 3,
-            finishingAttacking: 3,
-            tacticalPositioning: 2,
-            physicalityWorkRate: 3,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Versatile wide attacker with positive energy and steady improvement in ball control.',
-          playerGoal: 'Dribble with head up more often',
-          coachGoal: 'Attack space after passing',
-          practiceFocus: 'Give-and-go combinations & crossing',
-          nextGameWatch: 'Making forward support runs immediately after releasing a pass.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-15-harper-cole',
-          name: 'Harper Cole',
-          jersey: '9',
-          date: todayIso,
-          gkMode: false,
-          positions: ['ST', 'CAM', 'RW', 'LW', 'N/A'],
-          skills: {
-            technicalBallMastery: 3,
-            passingReceiving: 3,
-            finishingAttacking: 4,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 2,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 3, gkShotStopping: 3, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Smart, coachable forward who works hard off the ball and creates chances for teammates.',
-          playerGoal: 'Take early shots in the box',
-          coachGoal: 'Trust instincts in 1v1 moments',
-          practiceFocus: 'Shooting off the dribble & combination play',
-          nextGameWatch: 'Checking into space to receive and combining quickly toward goal.',
-          baselineSnapshotId: null,
-          snapshots: []
-        },
-        {
-          id: 'player-16-tessa-vance',
-          name: 'Tessa Vance',
-          jersey: '1',
-          date: todayIso,
-          gkMode: true,
-          positions: ['GK', 'CB', 'RB', 'N/A', 'N/A'],
-          skills: {
-            technicalBallMastery: 2,
-            passingReceiving: 3,
-            finishingAttacking: 2,
-            tacticalPositioning: 3,
-            physicalityWorkRate: 3,
-            teamworkMentality: 4
-          },
-          gkSkills: { gkHandling: 4, gkShotStopping: 4, gkDistribution: 3, gkBoxCommand: 3 },
-          overallSummary: 'Brave shot-stopper with quick reflexes and steady focus when defending shots in the box.',
-          playerGoal: 'Hold onto low shots cleanly',
-          coachGoal: 'Step out quickly to narrow angles',
-          practiceFocus: 'Low dive recoveries & quick throw distributions',
-          nextGameWatch: 'Closing down angle as attackers enter the penalty area.',
-          baselineSnapshotId: null,
-          snapshots: []
-        }
+      const defaultPosPairs = [
+        ['GK', 'CB'],
+        ['CM', 'RW'],
+        ['LW', 'CAM'],
+        ['ST', 'RW'],
+        ['CB', 'CDM'],
+        ['LB', 'CB'],
+        ['RB', 'RW'],
+        ['CM', 'CAM'],
+        ['LW', 'ST'],
+        ['CDM', 'CM'],
+        ['RW', 'LW'],
+        ['CB', 'RB'],
+        ['CAM', 'CM'],
+        ['ST', 'LW'],
+        ['LB', 'LW'],
+        ['CM', 'CDM']
       ];
 
+      const players = [];
+      for (let i = 1; i <= count; i++) {
+        const isGk = i === 1;
+        const pair = defaultPosPairs[(i - 1) % defaultPosPairs.length];
+        const highSkill = i % 2 === 1 ? 4 : 3;
+        const altSkill = i % 3 === 0 ? 4 : 3;
+
+        players.push({
+          id: `${prefixId}-player-${i}`,
+          name: `Player #${i}`,
+          jersey: String(i),
+          date: todayIso,
+          gkMode: isGk,
+          positions: [pair[0], pair[1], 'N/A', 'N/A', 'N/A'],
+          skills: {
+            firstTouchControl: highSkill,
+            dribbling1v1: altSkill,
+            passingVision: highSkill,
+            finishingShooting: 3,
+            defendingPositioning: altSkill,
+            athleticismWorkRate: 4
+          },
+          gkSkills: {
+            gkShotStoppingHandling: isGk ? 4 : 3,
+            gkFootworkPositioning: isGk ? 4 : 3,
+            gkDistribution: 3,
+            gkCrossesCommand: 3
+          },
+          overallSummary: '',
+          playerGoal: '',
+          coachGoal: '',
+          practiceFocus: '',
+          nextGameWatch: '',
+          baselineSnapshotId: null,
+          snapshots: []
+        });
+      }
+      return players;
+    }
+
+    function createSeedState() {
+      const initialTeamId = 'team-default-1';
+      const initialRoster = buildGenericRoster(16, initialTeamId);
+
       return {
-        schemaVersion: 6,
-        teamName: 'USA U11 Girls White',
-        activePlayerId: rosterSeed[0].id,
+        schemaVersion: 1,
+        activeTeamId: initialTeamId,
+        activePlayerId: initialRoster[0].id,
         showScoresOnCard: false,
         showGrowthOnCard: true,
-        players: rosterSeed
+        teams: [
+          {
+            id: initialTeamId,
+            name: 'My Soccer Team',
+            players: initialRoster
+          }
+        ]
       };
     }
 
     function normalizePlayer(rawPlayer, idx) {
       const p = rawPlayer && typeof rawPlayer === 'object' ? rawPlayer : {};
       const defaultSkills = {
-        technicalBallMastery: 3,
-        passingReceiving: 3,
-        finishingAttacking: 3,
-        tacticalPositioning: 3,
-        physicalityWorkRate: 3,
-        teamworkMentality: 3
+        firstTouchControl: 3,
+        dribbling1v1: 3,
+        passingVision: 3,
+        finishingShooting: 3,
+        defendingPositioning: 3,
+        athleticismWorkRate: 3
       };
       const defaultGk = {
-        gkHandling: 3,
-        gkShotStopping: 3,
+        gkShotStoppingHandling: 3,
+        gkFootworkPositioning: 3,
         gkDistribution: 3,
-        gkBoxCommand: 3
+        gkCrossesCommand: 3
       };
 
       const mergedSkills = { ...defaultSkills };
@@ -1467,16 +1250,16 @@
             if (pos === 'RM') return 'RW';
             return SOCCER_POSITIONS.includes(pos) ? pos : 'N/A';
           })
-        : ['CM', 'LW', 'RW', 'CAM', 'CDM'];
+        : ['CM', 'RW', 'N/A', 'N/A', 'N/A'];
       while (posArr.length < 5) posArr.push('N/A');
 
       const snapshots = Array.isArray(p.snapshots) ? p.snapshots : [];
       const baselineSnapshotId = p.baselineSnapshotId || (snapshots.length > 0 ? snapshots[0].id : null);
 
       return {
-        id: p.id || `player-${idx}-${Date.now()}`,
-        name: typeof p.name === 'string' ? p.name : `Player ${idx + 1}`,
-        jersey: typeof p.jersey === 'string' ? p.jersey : '',
+        id: p.id || `player-${idx + 1}-${Date.now()}`,
+        name: typeof p.name === 'string' && p.name.trim() ? p.name : `Player #${idx + 1}`,
+        jersey: typeof p.jersey === 'string' ? p.jersey : String(idx + 1),
         date: typeof p.date === 'string' && p.date ? p.date : new Date().toISOString().split('T')[0],
         gkMode: Boolean(p.gkMode),
         positions: posArr,
@@ -1496,60 +1279,71 @@
       const seed = createSeedState();
       if (!raw || typeof raw !== 'object') return seed;
 
-      const playersList = Array.isArray(raw.players) && raw.players.length > 0
-        ? raw.players.map((pl, i) => normalizePlayer(pl, i))
-        : seed.players;
+      let teamsList = [];
+      if (Array.isArray(raw.teams) && raw.teams.length > 0) {
+        teamsList = raw.teams.map((t, tIdx) => {
+          const tId = t && t.id ? t.id : `team-${tIdx + 1}-${Date.now()}`;
+          const tName = t && typeof t.name === 'string' && t.name.trim()
+            ? t.name.trim()
+            : `Team ${tIdx + 1}`;
+          const tPlayers = Array.isArray(t.players) && t.players.length > 0
+            ? t.players.map((pl, pIdx) => normalizePlayer(pl, pIdx))
+            : buildGenericRoster(1, tId);
+          return {
+            id: tId,
+            name: tName,
+            players: tPlayers
+          };
+        });
+      } else if (Array.isArray(raw.players) && raw.players.length > 0) {
+        // Support importing single-team backup format seamlessly
+        const tId = 'team-imported-1';
+        teamsList = [
+          {
+            id: tId,
+            name: typeof raw.teamName === 'string' && raw.teamName.trim() ? raw.teamName.trim() : 'My Soccer Team',
+            players: raw.players.map((pl, pIdx) => normalizePlayer(pl, pIdx))
+          }
+        ];
+      } else {
+        return seed;
+      }
 
-      const activeId = playersList.some(pl => pl.id === raw.activePlayerId)
-        ? raw.activePlayerId
-        : playersList[0].id;
+      const activeTeam = teamsList.find(t => t.id === raw.activeTeamId) || teamsList[0];
+      const activePlayer = activeTeam.players.find(p => p.id === raw.activePlayerId) || activeTeam.players[0];
 
       return {
-        schemaVersion: 6,
-        teamName: typeof raw.teamName === 'string' && raw.teamName.trim()
-          ? raw.teamName.trim()
-          : seed.teamName,
-        activePlayerId: activeId,
+        schemaVersion: 1,
+        activeTeamId: activeTeam.id,
+        activePlayerId: activePlayer.id,
         showScoresOnCard: Boolean(raw.showScoresOnCard),
         showGrowthOnCard: raw.showGrowthOnCard === undefined ? true : Boolean(raw.showGrowthOnCard),
-        players: playersList
+        teams: teamsList
       };
     }
 
     function loadState() {
       try {
-        const v6Raw = safeReadStorage(STORAGE_KEY_V6);
-        if (v6Raw) {
-          const parsed = JSON.parse(v6Raw);
+        const storedRaw = safeReadStorage(STORAGE_KEY);
+        if (storedRaw) {
+          const parsed = JSON.parse(storedRaw);
           const normalized = normalizeState(parsed);
-          safeWriteStorage(STORAGE_KEY_V6, JSON.stringify(normalized));
+          safeWriteStorage(STORAGE_KEY, JSON.stringify(normalized));
           return normalized;
         }
-
-        for (let i = 0; i < LEGACY_KEYS.length; i++) {
-          const legacyRaw = safeReadStorage(LEGACY_KEYS[i]);
-          if (legacyRaw) {
-            const parsedLegacy = JSON.parse(legacyRaw);
-            const migrated = normalizeState(parsedLegacy);
-            migrated.showScoresOnCard = false;
-            migrated.showGrowthOnCard = true;
-            safeWriteStorage(STORAGE_KEY_V6, JSON.stringify(migrated));
-            return migrated;
-          }
-        }
       } catch (err) {
-        // Fallback to seed state if JSON parse fails
+        // Fallback to clean anonymized seed state
       }
 
       const freshSeed = createSeedState();
-      safeWriteStorage(STORAGE_KEY_V6, JSON.stringify(freshSeed));
+      safeWriteStorage(STORAGE_KEY, JSON.stringify(freshSeed));
       return freshSeed;
     }
 
     let appState = loadState();
 
     // =========================================================================
-    // 2. HELPERS, AVERAGES & PARENT STRENGTHS / DEVELOPING LOGIC
+    // 2. HELPERS, AVERAGES, MULTI-TEAM ACCESSORS & PARENT VIEW LOGIC
     // =========================================================================
     let toastTimer = null;
     function showToast(msg) {
@@ -1561,18 +1355,24 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         banner.classList.add('hidden');
-      }, 2000);
+      }, 2200);
     }
 
     function saveState(toastText) {
-      appState.schemaVersion = 6;
-      safeWriteStorage(STORAGE_KEY_V6, JSON.stringify(appState));
+      appState.schemaVersion = 1;
+      safeWriteStorage(STORAGE_KEY, JSON.stringify(appState));
       if (toastText) showToast(toastText);
     }
 
+    function getActiveTeam() {
+      const found = appState.teams.find(t => t.id === appState.activeTeamId);
+      return found || appState.teams[0];
+    }
+
     function getActivePlayer() {
-      const found = appState.players.find(p => p.id === appState.activePlayerId);
-      return found || appState.players[0];
+      const team = getActiveTeam();
+      const found = team.players.find(p => p.id === appState.activePlayerId);
+      return found || team.players[0];
     }
 
     function calculateOverallAverage(player) {
@@ -1635,20 +1435,18 @@
 
       const strengthKeys = new Set(strengths.map(s => s.key));
 
-      // Developing: skills rated 1 or 2 (or lowest rated non-strength skill if none <= 2)
+      // Developing: skills rated 1 or 2 (or lowest rated non-strength skills if none <= 2)
       let developing = allActivePillars
         .filter(item => item.score <= 2 && !strengthKeys.has(item.key))
         .sort((a, b) => a.score - b.score);
 
       if (developing.length === 0) {
-        const fallbackDev = [...allActivePillars]
+        developing = [...allActivePillars]
           .filter(item => !strengthKeys.has(item.key))
           .sort((a, b) => a.score - b.score)
           .slice(0, 2);
-        developing = fallbackDev;
       }
 
-      // Positive growth steps from baseline snapshot
       const growthSteps = baseline
         ? allActivePillars.filter(item => item.delta > 0)
         : [];
@@ -1697,7 +1495,113 @@
     }
 
     // =========================================================================
-    // 3. HAMBURGER ROSTER DRAWER & FULL UI RENDERING
+    // 3. EXCEL (.CSV WITH UTF-8 BOM) EXPORT FOR ACTIVE TEAM
+    // =========================================================================
+    function csvEscapeCell(val) {
+      const str = val === null || val === undefined ? '' : String(val);
+      if (/[",\r\n]/.test(str)) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    }
+
+    function exportTeamToExcelCsv() {
+      const team = getActiveTeam();
+      const headers = [
+        'Team Name',
+        'Jersey #',
+        'Player Name',
+        'Evaluation Date',
+        'GK Mode',
+        'Overall Avg',
+        'Pos #1',
+        'Pos #2',
+        'Pos #3',
+        'Pos #4',
+        'Pos #5',
+        'First Touch & Ball Control',
+        'Dribbling & 1v1',
+        'Passing & Vision',
+        'Finishing & Shooting',
+        'Defending & Positioning',
+        'Athleticism & Work Rate',
+        'GK: Shot Stopping & Handling',
+        'GK: Footwork & Positioning',
+        'GK: Distribution',
+        'GK: Crosses & Command',
+        'Overall Coach Summary',
+        'Player Goal',
+        'Coach Top Focus',
+        'Season Progress / Snapshot Note',
+        'Next-Game Watchlist',
+        'Snapshot Count'
+      ];
+
+      const rows = [headers.map(csvEscapeCell).join(',')];
+
+      team.players.forEach(p => {
+        const snapNoteParts = [];
+        if ((p.practiceFocus || '').trim()) {
+          snapNoteParts.push(p.practiceFocus.trim());
+        }
+        if (Array.isArray(p.snapshots) && p.snapshots.length > 0) {
+          const latest = p.snapshots[p.snapshots.length - 1];
+          snapNoteParts.push(`[Latest Snapshot: ${latest.label} (${latest.date}) Avg ${latest.overallAvg}]`);
+        }
+
+        const rowCells = [
+          team.name,
+          p.jersey || '',
+          p.name || '',
+          p.date || '',
+          p.gkMode ? 'Yes' : 'No',
+          calculateOverallAverage(p),
+          p.positions[0] || 'N/A',
+          p.positions[1] || 'N/A',
+          p.positions[2] || 'N/A',
+          p.positions[3] || 'N/A',
+          p.positions[4] || 'N/A',
+          p.skills.firstTouchControl ?? '',
+          p.skills.dribbling1v1 ?? '',
+          p.skills.passingVision ?? '',
+          p.skills.finishingShooting ?? '',
+          p.skills.defendingPositioning ?? '',
+          p.skills.athleticismWorkRate ?? '',
+          p.gkMode ? (p.gkSkills.gkShotStoppingHandling ?? '') : 'N/A',
+          p.gkMode ? (p.gkSkills.gkFootworkPositioning ?? '') : 'N/A',
+          p.gkMode ? (p.gkSkills.gkDistribution ?? '') : 'N/A',
+          p.gkMode ? (p.gkSkills.gkCrossesCommand ?? '') : 'N/A',
+          p.overallSummary || '',
+          p.playerGoal || '',
+          p.coachGoal || '',
+          snapNoteParts.join(' | '),
+          p.nextGameWatch || '',
+          Array.isArray(p.snapshots) ? p.snapshots.length : 0
+        ];
+
+        rows.push(rowCells.map(csvEscapeCell).join(','));
+      });
+
+      // UTF-8 BOM (\uFEFF) ensures Microsoft Excel opens cleanly with zero encoding issues
+      const csvContent = '\uFEFF' + rows.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeTeam = (team.name || 'Team').trim().replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'Team';
+      const dateStamp = new Date().toISOString().split('T')[0];
+
+      a.href = url;
+      a.download = `${safeTeam}-Roster-Ratings-${dateStamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exported ${team.name} to Excel (.csv)!`);
+    }
+
+    // =========================================================================
+    // 4. HAMBURGER ROSTER DRAWER & FULL UI RENDERING
     // =========================================================================
     function openRosterDrawer() {
       renderRosterDrawerList();
@@ -1716,18 +1620,19 @@
     }
 
     function renderAll() {
+      const team = getActiveTeam();
       const player = getActivePlayer();
-      const totalPlayers = appState.players.length;
+      const totalPlayers = team.players.length;
       const playerAvg = calculateOverallAverage(player);
 
-      document.getElementById('headerTeamName').textContent = appState.teamName.toUpperCase();
+      document.getElementById('headerTeamName').textContent = team.name.toUpperCase();
       document.getElementById('headerRosterMeta').textContent = `${totalPlayers} Rostered • Tap ☰ for Roster`;
       document.getElementById('activeBarJersey').textContent = player.jersey ? `#${player.jersey}` : '#—';
       document.getElementById('activeBarName').textContent = player.name || 'Unnamed Player';
       document.getElementById('activeBarAvg').textContent = playerAvg;
       document.getElementById('activeBarRosterBtn').textContent = `Roster (${totalPlayers})`;
       document.getElementById('activeBarGkBadge').classList.toggle('hidden', !player.gkMode);
-      document.title = `${appState.teamName} • Player Assessments`;
+      document.title = `${team.name} • Player Assessments`;
 
       renderRosterDrawerList();
       renderEditor(player);
@@ -1735,15 +1640,16 @@
     }
 
     function renderRosterDrawerList() {
+      const team = getActiveTeam();
       const listEl = document.getElementById('drawerRosterList');
       const countEl = document.getElementById('drawerRosterCount');
       const titleEl = document.getElementById('drawerTeamTitle');
 
-      titleEl.textContent = appState.teamName.toUpperCase();
-      countEl.textContent = `${appState.players.length} Rostered Players`;
+      titleEl.textContent = team.name.toUpperCase();
+      countEl.textContent = `${team.players.length} Rostered Players`;
       listEl.innerHTML = '';
 
-      appState.players.forEach((player, index) => {
+      team.players.forEach((player, index) => {
         const isActive = player.id === appState.activePlayerId;
         const avg = calculateOverallAverage(player);
         const primaryPos = (player.positions || []).find(pos => pos && pos !== 'N/A') || 'N/A';
@@ -1773,7 +1679,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-start gap-1.5 flex-wrap">
                 <span class="player-name-wrap font-bold text-sm ${isActive ? 'text-emerald-200' : 'text-white'}">
-                  ${escapeHtml(player.name || `Player ${index + 1}`)}
+                  ${escapeHtml(player.name || `Player #${index + 1}`)}
                 </span>
                 ${gkBadgeHtml}
               </div>
@@ -1973,6 +1879,7 @@
     }
 
     function renderLiveCard(player) {
+      const team = getActiveTeam();
       const showScores = Boolean(appState.showScoresOnCard);
       const showGrowth = Boolean(appState.showGrowthOnCard);
       const btnParent = document.getElementById('btnCardModeParent');
@@ -1992,8 +1899,8 @@
         modeSub.textContent = 'Displays full 1–5 skill ratings & overall numeric average';
       }
 
-      document.getElementById('cardTeamBadge').textContent = appState.teamName.toUpperCase();
-      document.getElementById('cardFooterTeam').textContent = `${appState.teamName} • Development Card`;
+      document.getElementById('cardTeamBadge').textContent = team.name.toUpperCase();
+      document.getElementById('cardFooterTeam').textContent = `${team.name} • Development Card`;
       document.getElementById('cardFooterScaleTag').textContent = showScores ? '1–5 Scale' : 'Player Development';
       document.getElementById('cardDateText').textContent = formatReadableDate(player.date);
       document.getElementById('cardJerseyBadge').textContent = (player.jersey || '—').toUpperCase();
@@ -2005,10 +1912,9 @@
       document.getElementById('cardPrimaryPos').textContent = primaryRankedPos || 'N/A';
       document.getElementById('cardHeaderRoleCode').textContent = player.gkMode && (!primaryRankedPos || primaryRankedPos === 'GK')
         ? 'GK'
-        : (primaryRankedPos || 'USA');
+        : (primaryRankedPos || 'TEAM');
       document.getElementById('cardHeaderRoleSub').textContent = player.gkMode ? 'GOALKEEPER' : 'PRIMARY ROLE';
 
-      // Toggle numeric rating shield vs score-free role crest
       document.getElementById('cardOverallShield').classList.toggle('hidden', !showScores);
       document.getElementById('cardPrimaryRoleShield').classList.toggle('hidden', showScores);
       document.getElementById('cardSubtitleBadge').textContent = showScores
@@ -2127,7 +2033,7 @@
         ? `${latestSnap.label} • ${formatReadableDate(latestSnap.date)}`
         : (player.gkMode ? 'Outfield & Goalkeeper' : 'Development Check-In');
 
-      // Strengths in Green Text (#4ade80 / #34d399)
+      // Strengths in Green Text
       let html = `
         <div class="space-y-1.5">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
@@ -2146,7 +2052,7 @@
         </div>
       `;
 
-      // Developing Areas in Yellow Text (#facc15 / #fde047)
+      // Developing Areas in Yellow Text
       if (developing.length > 0) {
         html += `
           <div class="pt-2.5 border-t border-white/10 space-y-1.5">
@@ -2167,7 +2073,6 @@
         `;
       }
 
-      // Optional Positive Growth Milestones from Snapshot
       if (showGrowth && growthSteps.length > 0 && baseline) {
         html += `
           <div class="pt-2.5 border-t border-white/10 space-y-1.5">
@@ -2240,8 +2145,110 @@
     }
 
     // =========================================================================
-    // 4. INTERACTIVE HANDLERS, SNAPSHOTS & TAB NAVIGATION
+    // 5. MULTI-TEAM SWITCHER, CREATE/RENAME/DELETE TEAMS & PLAYER HANDLERS
     // =========================================================================
+    function openTeamSwitcherModal() {
+      renderTeamSwitcherList();
+      document.getElementById('teamSwitcherModal').classList.remove('hidden');
+    }
+
+    function renderTeamSwitcherList() {
+      const listEl = document.getElementById('teamSwitcherList');
+      listEl.innerHTML = '';
+
+      appState.teams.forEach(team => {
+        const isCurrent = team.id === appState.activeTeamId;
+        const row = document.createElement('div');
+        row.className = isCurrent
+          ? 'p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-500 flex items-center justify-between gap-2'
+          : 'p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2';
+
+        const canDelete = appState.teams.length > 1;
+        row.innerHTML = `
+          <button
+            type="button"
+            onclick="selectTeam('${team.id}')"
+            class="flex-1 min-w-0 text-left"
+          >
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(team.name)}</span>
+              ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shrink-0">Active</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">${team.players.length} rostered player${team.players.length === 1 ? '' : 's'}</p>
+          </button>
+
+          ${canDelete ? `
+            <button
+              type="button"
+              onclick="deleteTeamById('${team.id}')"
+              title="Delete Team"
+              class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs shrink-0 transition"
+            >
+              Delete
+            </button>
+          ` : ''}
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function selectTeam(teamId) {
+      const target = appState.teams.find(t => t.id === teamId);
+      if (!target) return;
+      appState.activeTeamId = target.id;
+      appState.activePlayerId = target.players[0].id;
+      saveState(`Switched to ${target.name}`);
+      closeModal('teamSwitcherModal');
+      renderAll();
+    }
+
+    function deleteTeamById(teamId) {
+      if (appState.teams.length <= 1) {
+        showToast('At least 1 team is required');
+        return;
+      }
+      const idx = appState.teams.findIndex(t => t.id === teamId);
+      if (idx === -1) return;
+      const removedName = appState.teams[idx].name;
+      appState.teams.splice(idx, 1);
+
+      if (appState.activeTeamId === teamId) {
+        appState.activeTeamId = appState.teams[0].id;
+        appState.activePlayerId = appState.teams[0].players[0].id;
+      }
+      saveState(`Removed ${removedName}`);
+      renderTeamSwitcherList();
+      renderAll();
+    }
+
+    function openCreateTeamModal() {
+      document.getElementById('newTeamNameInput').value = '';
+      document.getElementById('createTeamModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newTeamNameInput').focus(), 50);
+    }
+
+    function confirmCreateTeam() {
+      const rawName = document.getElementById('newTeamNameInput').value.trim();
+      const teamName = rawName || `Soccer Team ${appState.teams.length + 1}`;
+      const selectedTemplate = document.querySelector('input[name="newTeamTemplate"]:checked');
+      const count = selectedTemplate && selectedTemplate.value === '1' ? 1 : 16;
+
+      const newTeamId = 'team-' + Date.now();
+      const newPlayers = buildGenericRoster(count, newTeamId);
+
+      appState.teams.push({
+        id: newTeamId,
+        name: teamName,
+        players: newPlayers
+      });
+      appState.activeTeamId = newTeamId;
+      appState.activePlayerId = newPlayers[0].id;
+
+      saveState(`Created "${teamName}"`);
+      closeModal('createTeamModal');
+      renderAll();
+    }
+
     function updatePlayerField(field, value) {
       const player = getActivePlayer();
       player[field] = value;
@@ -2366,52 +2373,35 @@
     }
 
     // =========================================================================
-    // 5. ROSTER, BACKUP & TEAM TOOLS MODALS
+    // 6. ROSTER, BACKUP & TEAM TOOLS MODALS
     // =========================================================================
     function openAddPlayerModal() {
-      document.getElementById('newPlayerJerseyInput').value = '';
+      const team = getActiveTeam();
+      const nextNum = team.players.length + 1;
+      document.getElementById('newPlayerJerseyInput').value = String(nextNum);
       document.getElementById('newPlayerNameInput').value = '';
+      document.getElementById('newPlayerNameInput').placeholder = `e.g., Player #${nextNum}`;
       document.getElementById('addPlayerModal').classList.remove('hidden');
       setTimeout(() => document.getElementById('newPlayerNameInput').focus(), 50);
     }
 
     function confirmAddPlayer() {
-      const nameVal = document.getElementById('newPlayerNameInput').value.trim();
-      const jerseyVal = document.getElementById('newPlayerJerseyInput').value.trim();
-      if (!nameVal) {
-        showToast('Please enter a player name');
-        return;
-      }
+      const team = getActiveTeam();
+      const nextNum = team.players.length + 1;
+      const rawName = document.getElementById('newPlayerNameInput').value.trim();
+      const rawJersey = document.getElementById('newPlayerJerseyInput').value.trim();
+      const nameVal = rawName || `Player #${nextNum}`;
+      const jerseyVal = rawJersey || String(nextNum);
+
       const newId = 'player-' + Date.now();
-      appState.players.push(normalizePlayer({
+      team.players.push(normalizePlayer({
         id: newId,
         name: nameVal,
-        jersey: jerseyVal || '',
+        jersey: jerseyVal,
         date: new Date().toISOString().split('T')[0],
         gkMode: false,
-        positions: ['CM', 'LW', 'RW', 'CAM', 'CDM'],
-        skills: {
-          technicalBallMastery: 3,
-          passingReceiving: 3,
-          finishingAttacking: 3,
-          tacticalPositioning: 3,
-          physicalityWorkRate: 3,
-          teamworkMentality: 3
-        },
-        gkSkills: {
-          gkHandling: 3,
-          gkShotStopping: 3,
-          gkDistribution: 3,
-          gkBoxCommand: 3
-        },
-        overallSummary: '',
-        playerGoal: '',
-        coachGoal: '',
-        practiceFocus: '',
-        nextGameWatch: '',
-        baselineSnapshotId: null,
-        snapshots: []
-      }, appState.players.length));
+        positions: ['CM', 'RW', 'N/A', 'N/A', 'N/A']
+      }, team.players.length));
       appState.activePlayerId = newId;
       saveState(`${nameVal} added!`);
       closeModal('addPlayerModal');
@@ -2420,22 +2410,24 @@
     }
 
     function promptDeleteCurrentPlayer() {
-      if (appState.players.length <= 1) {
+      const team = getActiveTeam();
+      if (team.players.length <= 1) {
         showToast('Keep at least 1 player on the roster');
         return;
       }
       const player = getActivePlayer();
       document.getElementById('deleteConfirmText').textContent =
-        `Remove ${player.name || 'this player'} and their evaluation history from your roster?`;
+        `Remove ${player.name || 'this player'} and their evaluation history from ${team.name}?`;
       document.getElementById('deleteConfirmModal').classList.remove('hidden');
     }
 
     function executeDeletePlayer() {
-      if (appState.players.length <= 1) return;
-      const idx = appState.players.findIndex(p => p.id === appState.activePlayerId);
+      const team = getActiveTeam();
+      if (team.players.length <= 1) return;
+      const idx = team.players.findIndex(p => p.id === appState.activePlayerId);
       if (idx !== -1) {
-        appState.players.splice(idx, 1);
-        appState.activePlayerId = appState.players[0].id;
+        team.players.splice(idx, 1);
+        appState.activePlayerId = team.players[0].id;
         saveState('Player removed');
         renderAll();
       }
@@ -2443,14 +2435,16 @@
     }
 
     function openTeamModal() {
-      document.getElementById('teamNameInput').value = appState.teamName;
+      const team = getActiveTeam();
+      document.getElementById('teamNameInput').value = team.name;
       document.getElementById('teamModal').classList.remove('hidden');
     }
 
     function saveTeamName() {
+      const team = getActiveTeam();
       const val = document.getElementById('teamNameInput').value.trim();
       if (val) {
-        appState.teamName = val;
+        team.name = val;
         saveState('Team name updated');
         renderAll();
       }
@@ -2467,33 +2461,9 @@
       document.getElementById('btnShowReset').classList.toggle('hidden', show);
     }
 
-    function executeStartBlankRoster() {
-      const todayIso = new Date().toISOString().split('T')[0];
-      const starter = normalizePlayer({
-        id: 'player-starter-' + Date.now(),
-        name: 'Player 1',
-        jersey: '1',
-        date: todayIso,
-        gkMode: false,
-        positions: ['CM', 'LW', 'RW', 'N/A', 'N/A']
-      }, 0);
-      appState = {
-        schemaVersion: 6,
-        teamName: 'My Soccer Team',
-        activePlayerId: starter.id,
-        showScoresOnCard: false,
-        showGrowthOnCard: true,
-        players: [starter]
-      };
-      saveState('Started fresh blank roster!');
-      closeModal('coachToolsModal');
-      renderAll();
-      switchTab('edit');
-    }
-
     function executeResetSampleData() {
       appState = createSeedState();
-      saveState('16-player sample roster restored!');
+      saveState('Sample roster restored!');
       closeModal('coachToolsModal');
       renderAll();
       switchTab('edit');
@@ -2509,13 +2479,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      const safeTeam = appState.teamName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      a.download = `${safeTeam}-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `soccer-grader-backup-${new Date().toISOString().split('T')[0]}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Roster backup downloaded');
+      showToast('Full JSON backup downloaded');
     }
 
     function importRosterBackup(event) {
@@ -2525,9 +2494,9 @@
       reader.onload = function (e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed && Array.isArray(parsed.players) && parsed.players.length > 0) {
+          if (parsed && (Array.isArray(parsed.teams) || Array.isArray(parsed.players))) {
             appState = normalizeState(parsed);
-            saveState('Roster restored!');
+            saveState('Backup restored!');
             renderAll();
             closeModal('coachToolsModal');
           } else {
@@ -2541,7 +2510,7 @@
     }
 
     // =========================================================================
-    // 6. HIGH-RESOLUTION 2X PNG CARD GENERATOR (GREEN STRENGTHS & YELLOW DEVELOPING)
+    // 7. HIGH-RESOLUTION PNG CARD GENERATOR (GREEN STRENGTHS & YELLOW DEVELOPING)
     // =========================================================================
     function wrapCanvasText(ctx, text, maxWidth) {
       const clean = (text || '—').trim() || '—';
@@ -2595,6 +2564,7 @@
     }
 
     function generateCardCanvasDataURL() {
+      const team = getActiveTeam();
       const player = getActivePlayer();
       const canvas = document.getElementById('exportCanvas');
       const ctx = canvas.getContext('2d');
@@ -2621,7 +2591,6 @@
       const summaryLines = summaryText ? wrapCanvasText(ctx, summaryText, fullBoxW) : [];
       const summaryBoxH = summaryText ? (66 + summaryLines.length * 33) : 0;
 
-      // Measure Parent View Strengths (Green) + Developing (Yellow) + Growth box height
       const parentData = getParentStrengthsAndDeveloping(player, baseline);
       const strengthLabels = parentData.strengths.map(st => {
         const tag = showGrowth && st.delta > 0 ? ` (+${st.delta})` : '';
@@ -2709,9 +2678,9 @@
 
       let y = 62;
 
-      // 2. Club Badge & Date
+      // 2. Team Badge & Date
       ctx.font = '800 22px "Barlow Condensed", sans-serif';
-      const clubText = `★  ${appState.teamName.toUpperCase()}`;
+      const clubText = `★  ${team.name.toUpperCase()}`;
       const badgeW = ctx.measureText(clubText).width + 44;
       drawRoundedRect(ctx, pad, y, badgeW, 46, 14);
       ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
@@ -2808,7 +2777,7 @@
 
         const roleDisplay = player.gkMode && (!primaryRankedCanvasPos || primaryRankedCanvasPos === 'GK')
           ? 'GK'
-          : (primaryRankedCanvasPos !== 'N/A' ? primaryRankedCanvasPos : 'USA');
+          : (primaryRankedCanvasPos !== 'N/A' ? primaryRankedCanvasPos : 'TEAM');
         ctx.textAlign = 'center';
         ctx.font = '800 52px "Barlow Condensed", sans-serif';
         ctx.fillStyle = '#ffffff';
@@ -2941,7 +2910,7 @@
 
         let curPy = y + 28;
 
-        // STRENGTHS in Green Text (#4ade80 / #86efac)
+        // STRENGTHS in Green Text
         ctx.font = '800 18px Inter, sans-serif';
         ctx.fillStyle = '#4ade80';
         ctx.fillText('STRENGTHS', pad + 26, curPy + 8);
@@ -2964,7 +2933,7 @@
           curPy += 50;
         });
 
-        // DEVELOPING in Yellow Text (#facc15 / #fde047)
+        // DEVELOPING in Yellow Text
         if (developingChipRows.length > 0) {
           curPy += 8;
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
@@ -2998,7 +2967,6 @@
           });
         }
 
-        // Optional Season Snapshot Growth Milestones
         if (growthChipRows.length > 0 && baseline) {
           curPy += 8;
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
@@ -3069,7 +3037,7 @@
         bg: 'rgba(14, 165, 233, 0.12)',
         border: 'rgba(56, 189, 248, 0.35)',
         titleColor: '#7dd3fc',
-        title: "PLAYER'S GOAL FOR HERSELF",
+        title: "PLAYER'S GOAL",
         lines: playerGoalLines
       });
 
@@ -3077,7 +3045,7 @@
         bg: 'rgba(16, 185, 129, 0.12)',
         border: 'rgba(52, 211, 153, 0.35)',
         titleColor: '#6ee7b7',
-        title: "COACH'S GOAL FOR HER",
+        title: "COACH'S TOP FOCUS",
         lines: coachGoalLines
       });
 
@@ -3087,7 +3055,7 @@
         bg: 'rgba(245, 158, 11, 0.12)',
         border: 'rgba(251, 191, 36, 0.35)',
         titleColor: '#fcd34d',
-        title: 'PRACTICE FOCUS',
+        title: 'SEASON PROGRESS / PRACTICE NOTE',
         lines: practiceLines
       });
 
@@ -3105,7 +3073,7 @@
       y += nextGameBoxH + 34;
       ctx.font = '600 19px Inter, sans-serif';
       ctx.fillStyle = '#64748b';
-      ctx.fillText(`${appState.teamName} • Player Development Card`, pad, y);
+      ctx.fillText(`${team.name} • Player Development Card`, pad, y);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#34d399';
       ctx.fillText(showScores ? '1–5 Skill Scale' : 'Season Progress & Goals', W - pad, y);
@@ -3214,6 +3182,7 @@
     }
 
     async function sharePlayerCardImage() {
+      const team = getActiveTeam();
       const player = getActivePlayer();
       const dataUrl = generateCardCanvasDataURL();
 
@@ -3227,7 +3196,7 @@
           await navigator.share({
             files: [file],
             title: `${player.name} - Development Card`,
-            text: `${appState.teamName} development card for ${player.name}`
+            text: `${team.name} development card for ${player.name}`
           });
           return;
         }
